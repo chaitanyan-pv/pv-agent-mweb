@@ -94,6 +94,51 @@ const ChatInterface = () => {
     scrollToBottom();
   }, [messages]);
 
+  // Initialize session when product changes
+  useEffect(() => {
+    initializeChatSession();
+  }, [selectedProduct]);
+
+  const initializeChatSession = async () => {
+    setIsInitializingSession(true);
+    
+    try {
+      // Get PTS tokens from localStorage
+      const savedTokens = localStorage.getItem('pv-agent-tokens');
+      if (!savedTokens) {
+        console.error('No PTS tokens found. Please configure tokens in settings.');
+        setIsInitializingSession(false);
+        return;
+      }
+
+      const tokens = JSON.parse(savedTokens);
+      const ptsToken = tokens[selectedProduct];
+
+      if (!ptsToken) {
+        console.error(`No PTS token found for product: ${selectedProduct}`);
+        setIsInitializingSession(false);
+        return;
+      }
+
+      // Initialize chat session with Planview API
+      const response = await axios.post(`${API}/initialize-session`, {
+        product: selectedProduct,
+        ptsToken: ptsToken
+      });
+
+      if (response.data.success) {
+        setCurrentSessionId(response.data.sessionId);
+        console.log(`Session initialized for ${selectedProduct}:`, response.data.sessionId);
+      } else {
+        console.error('Failed to initialize session:', response.data.error);
+      }
+    } catch (error) {
+      console.error('Error initializing session:', error);
+    } finally {
+      setIsInitializingSession(false);
+    }
+  };
+
   // Initialize speech recognition
   useEffect(() => {
     console.log("Initializing speech recognition...");
