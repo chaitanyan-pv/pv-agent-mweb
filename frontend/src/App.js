@@ -61,9 +61,21 @@ const ChatInterface = () => {
 
       console.log("API response:", response.data);
 
+      // Parse the response if it's a JSON string
+      let botResponseText = response.data.response;
+      try {
+        if (typeof botResponseText === 'string' && botResponseText.startsWith('{')) {
+          const parsed = JSON.parse(botResponseText);
+          botResponseText = parsed.content || botResponseText;
+        }
+      } catch (e) {
+        // If parsing fails, use the original response
+        console.log("Could not parse bot response as JSON:", e);
+      }
+
       const botMessage = {
         id: Date.now() + 1,
-        text: response.data.response,
+        text: botResponseText,
         sender: "bot",
         timestamp: new Date(),
         success: response.data.success
