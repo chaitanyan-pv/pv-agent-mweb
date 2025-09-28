@@ -23,7 +23,6 @@ const ChatInterface = () => {
   };
 
   useEffect(() => {
-    console.log("Messages updated:", messages);
     scrollToBottom();
   }, [messages]);
 
