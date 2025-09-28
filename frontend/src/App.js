@@ -105,18 +105,15 @@ const ChatInterface = () => {
       {/* Header */}
       <div className="chat-header">
         <div className="header-content">
-          <div className="status-indicator">
-            <span className="time">5:24</span>
+          <div className="planview-logo">
+            <img 
+              src="https://customer-assets.emergentagent.com/job_chatdelay/artifacts/skjbrf9z_OIP.webp" 
+              alt="Planview Logo" 
+              className="logo-image"
+            />
           </div>
           <h1 className="app-title">PV Agent</h1>
-          <div className="header-icons">
-            <div className="signal-bars">
-              <div className="bar"></div>
-              <div className="bar"></div>
-              <div className="bar"></div>
-              <div className="bar"></div>
-            </div>
-          </div>
+          <div className="header-spacer"></div>
         </div>
       </div>
 
