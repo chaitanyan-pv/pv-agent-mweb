@@ -148,20 +148,25 @@ const ChatInterface = () => {
   };
 
   const toggleVoiceRecording = () => {
-    console.log("Mic button clicked! Recording:", isRecording);
+    console.log("toggleVoiceRecording called! Current state - Recording:", isRecording, "SpeechRecognition:", !!speechRecognition);
     
     if (!speechRecognition) {
-      console.log("Speech recognition not supported");
+      console.log("Speech recognition not available");
       alert('Speech recognition is not supported in your browser. Please use Chrome, Safari, or Edge.');
       return;
     }
 
-    if (isRecording) {
-      console.log("Stopping recording");
-      speechRecognition.stop();
-    } else {
-      console.log("Starting recording");
-      speechRecognition.start();
+    try {
+      if (isRecording) {
+        console.log("Attempting to stop recording");
+        speechRecognition.stop();
+      } else {
+        console.log("Attempting to start recording");
+        speechRecognition.start();
+      }
+    } catch (error) {
+      console.error("Error with speech recognition:", error);
+      alert("Error with voice recognition: " + error.message);
     }
   };
 
