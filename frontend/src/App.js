@@ -857,8 +857,26 @@ function App() {
     
     window.addEventListener('auth-changed', handleAuthChange);
     
+    // Add fullscreen fallback on first user interaction
+    const handleFirstInteraction = () => {
+      if (!document.fullscreenElement && 
+          !document.webkitFullscreenElement && 
+          !document.mozFullScreenElement && 
+          !document.msFullscreenElement) {
+        requestFullscreen();
+      }
+      // Remove listener after first interaction
+      document.removeEventListener('click', handleFirstInteraction);
+      document.removeEventListener('touchstart', handleFirstInteraction);
+    };
+    
+    document.addEventListener('click', handleFirstInteraction);
+    document.addEventListener('touchstart', handleFirstInteraction);
+    
     return () => {
       window.removeEventListener('auth-changed', handleAuthChange);
+      document.removeEventListener('click', handleFirstInteraction);
+      document.removeEventListener('touchstart', handleFirstInteraction);
     };
   }, []);
 
