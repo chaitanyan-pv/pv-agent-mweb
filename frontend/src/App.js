@@ -941,13 +941,6 @@ function App() {
 
   const handleSplashComplete = () => {
     setShowSplash(false);
-    // Show fullscreen prompt after a short delay
-    setTimeout(() => {
-      setShowFullscreenPrompt(true);
-      // Auto-hide prompt after 5 seconds
-      setTimeout(() => setShowFullscreenPrompt(false), 5000);
-      requestFullscreen();
-    }, 1000);
   };
 
   const requestFullscreen = async () => {
