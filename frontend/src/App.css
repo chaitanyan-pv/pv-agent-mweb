@@ -528,6 +528,10 @@ body:fullscreen {
   padding: 8px 16px;
   position: relative;
   z-index: 10;
+  flex-shrink: 0;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
 }
 
 .header-content {
