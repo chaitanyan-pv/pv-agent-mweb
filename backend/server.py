@@ -72,10 +72,18 @@ async def ask_question(message: ChatMessage):
     external_api_url = "https://sinuate-fifthly-tyree.ngrok-free.dev/ask"
     
     try:
+        # Generate a session ID for this request
+        session_id = str(uuid.uuid4())
+        
         async with httpx.AsyncClient(timeout=300.0) as client_http:  # 5 minute timeout
             response = await client_http.post(
                 external_api_url,
-                json={"message": message.message},
+                json={
+                    "query": message.message,
+                    "persona": message.persona,
+                    "product": message.product,
+                    "sessionId": session_id
+                },
                 headers={
                     "Content-Type": "application/json",
                     "Accept": "application/json"
