@@ -573,9 +573,10 @@ const LoginPage = () => {
           sessionId: Date.now().toString()
         }));
         
-        // Navigate to chat interface and trigger auth state update
+        // Navigate to chat interface
         navigate('/chat');
-        window.location.reload();
+        // Trigger auth state update
+        window.dispatchEvent(new Event('auth-changed'));
       } else {
         setError('Invalid username or password. Please try again.');
       }
