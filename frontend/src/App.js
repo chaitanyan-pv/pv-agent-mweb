@@ -107,7 +107,7 @@ const ChatInterface = () => {
         <div className="header-content">
           <div className="planview-logo">
             <img 
-              src="https://customer-assets.emergentagent.com/job_chatdelay/artifacts/skjbrf9z_OIP.webp" 
+              src="https://customer-assets.emergentagent.com/job_chatdelay/artifacts/70nfv5j3_OIP-removebg-preview.png" 
               alt="Planview Logo" 
               className="logo-image"
             />
