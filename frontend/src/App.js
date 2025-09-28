@@ -565,7 +565,7 @@ const LoginPage = () => {
 
     // Simulate loading delay
     setTimeout(() => {
-      if (username === 'chaitanya.n' && password === 'pvagentrocks') {
+      if (username === 'chaitanya.n' && password === 'vote-for-pv-agent') {
         // Store user session in localStorage
         localStorage.setItem('pv-agent-user', JSON.stringify({
           username: username,
