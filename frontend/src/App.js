@@ -713,6 +713,15 @@ const SettingsPage = () => {
 
 function App() {
   const [showSplash, setShowSplash] = useState(true);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  useEffect(() => {
+    // Check if user is already logged in
+    const user = localStorage.getItem('pv-agent-user');
+    if (user) {
+      setIsAuthenticated(true);
+    }
+  }, []);
 
   const handleSplashComplete = () => {
     setShowSplash(false);
@@ -726,7 +735,9 @@ function App() {
     <div className="App">
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<ChatInterface />} />
+          <Route path="/" element={!isAuthenticated ? <LoginPage /> : <ChatInterface />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/chat" element={<ChatInterface />} />
           <Route path="/settings" element={<SettingsPage />} />
         </Routes>
       </BrowserRouter>
