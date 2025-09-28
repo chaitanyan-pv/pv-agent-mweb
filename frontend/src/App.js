@@ -377,6 +377,142 @@ const ChatInterface = () => {
   );
 };
 
+const SettingsPage = () => {
+  const navigate = useNavigate();
+  const [tokens, setTokens] = useState({
+    AdaptiveWork: '',
+    ProjectPlace: '',
+    'PPM Pro': '',
+    AgilePlace: '',
+    Portfolios: ''
+  });
+  const [isSaving, setIsSaving] = useState(false);
+
+  // Load tokens from localStorage on component mount
+  useEffect(() => {
+    const savedTokens = localStorage.getItem('pv-agent-tokens');
+    if (savedTokens) {
+      try {
+        const parsedTokens = JSON.parse(savedTokens);
+        setTokens(prev => ({ ...prev, ...parsedTokens }));
+      } catch (error) {
+        console.error('Error loading saved tokens:', error);
+      }
+    }
+  }, []);
+
+  const handleTokenChange = (product, value) => {
+    setTokens(prev => ({
+      ...prev,
+      [product]: value
+    }));
+  };
+
+  const handleSave = async () => {
+    setIsSaving(true);
+    try {
+      // Save tokens to localStorage
+      localStorage.setItem('pv-agent-tokens', JSON.stringify(tokens));
+      
+      // Show success feedback
+      setTimeout(() => {
+        setIsSaving(false);
+        // Could add a toast notification here
+        console.log('Tokens saved successfully');
+      }, 1000);
+    } catch (error) {
+      console.error('Error saving tokens:', error);
+      setIsSaving(false);
+    }
+  };
+
+  const products = [
+    { key: 'AdaptiveWork', label: 'AdaptiveWork' },
+    { key: 'ProjectPlace', label: 'ProjectPlace' },
+    { key: 'PPM Pro', label: 'PPM Pro' },
+    { key: 'AgilePlace', label: 'AgilePlace' },
+    { key: 'Portfolios', label: 'Portfolios' }
+  ];
+
+  return (
+    <div className="settings-container">
+      {/* Header */}
+      <div className="settings-header">
+        <div className="settings-header-content">
+          <div className="header-left">
+            <button
+              onClick={() => navigate('/')}
+              className="back-button"
+              data-testid="back-button"
+              title="Back to Chat"
+            >
+              <ArrowLeft size={20} />
+            </button>
+            <h1 className="settings-title">Settings</h1>
+          </div>
+          <div className="planview-logo">
+            <img 
+              src="https://customer-assets.emergentagent.com/job_chatdelay/artifacts/70nfv5j3_OIP-removebg-preview.png" 
+              alt="Planview Logo" 
+              className="logo-image"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Settings Content */}
+      <div className="settings-content">
+        <div className="settings-section">
+          <h2 className="section-title">PTS Token Configuration</h2>
+          <p className="section-description">
+            Configure your PTS (Planview Token Service) tokens for each product to enable personalized responses.
+          </p>
+          
+          <div className="token-form">
+            {products.map((product) => (
+              <div key={product.key} className="token-field">
+                <label className="token-label" htmlFor={`token-${product.key}`}>
+                  {product.label} PTS Token
+                </label>
+                <Input
+                  id={`token-${product.key}`}
+                  type="password"
+                  placeholder={`Enter ${product.label} PTS token...`}
+                  value={tokens[product.key]}
+                  onChange={(e) => handleTokenChange(product.key, e.target.value)}
+                  className="token-input"
+                  data-testid={`token-input-${product.key}`}
+                />
+              </div>
+            ))}
+          </div>
+
+          <div className="settings-actions">
+            <Button
+              onClick={handleSave}
+              disabled={isSaving}
+              className="save-button"
+              data-testid="save-tokens-button"
+            >
+              {isSaving ? (
+                <>
+                  <div className="saving-spinner"></div>
+                  Saving...
+                </>
+              ) : (
+                <>
+                  <Save size={16} />
+                  Save Tokens
+                </>
+              )}
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 function App() {
   return (
     <div className="App">
