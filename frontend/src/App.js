@@ -293,25 +293,19 @@ const ChatInterface = () => {
             >
               <Send size={20} />
             </Button>
-            <div
-              onClick={(e) => {
-                console.log("Mic div clicked!");
-                e.preventDefault();
-                e.stopPropagation();
-                if (!isLoading) {
-                  toggleVoiceRecording();
-                }
+            <button
+              type="button"
+              onClick={() => {
+                alert("Mic button working! Speech recognition will be enabled.");
+                console.log("Button clicked - starting voice recognition");
+                toggleVoiceRecording();
               }}
-              onMouseDown={() => console.log("Mouse down on mic div")}
-              className={`mic-button ${isRecording ? 'recording' : ''} ${isLoading ? 'disabled' : ''}`}
+              className={`mic-button ${isRecording ? 'recording' : ''}`}
               data-testid="mic-button"
-              style={{ 
-                cursor: isLoading ? 'not-allowed' : 'pointer',
-                userSelect: 'none'
-              }}
+              disabled={isLoading}
             >
               <Mic size={20} />
-            </div>
+            </button>
           </div>
         </div>
       </div>
