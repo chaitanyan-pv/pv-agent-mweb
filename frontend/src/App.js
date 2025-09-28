@@ -197,6 +197,20 @@ const ChatInterface = () => {
   const sendMessage = async () => {
     if (!inputMessage.trim() || isLoading) return;
 
+    // Check if session is ready
+    if (!currentSessionId || isInitializingSession) {
+      const errorMessage = {
+        id: Date.now() + 1,
+        text: "Please wait for session to initialize before sending messages.",
+        sender: "bot",
+        timestamp: new Date(),
+        success: false,
+        isError: true
+      };
+      setMessages(prev => [...prev, errorMessage]);
+      return;
+    }
+
     const userMessage = {
       id: Date.now(),
       text: inputMessage,
