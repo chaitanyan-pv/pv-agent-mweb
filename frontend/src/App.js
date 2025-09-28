@@ -296,7 +296,13 @@ const ChatInterface = () => {
             type="text"
             placeholder={isRecording ? "🎤 Listening... Speak now" : "Type your question..."}
             value={inputMessage}
-            onChange={(e) => setInputMessage(e.target.value)}
+            onChange={(e) => {
+              setInputMessage(e.target.value);
+              // Clear error state when user starts typing
+              if (micPermissionAsked && e.target.value && !e.target.value.includes('🎤')) {
+                setMicPermissionAsked(false);
+              }
+            }}
             onKeyPress={handleKeyPress}
             className={`message-input ${isRecording ? 'recording' : ''}`}
             disabled={isLoading}
