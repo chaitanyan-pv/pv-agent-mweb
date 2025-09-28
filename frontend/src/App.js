@@ -994,6 +994,22 @@ function App() {
           <Route path="/settings" element={isAuthenticated ? <SettingsPage /> : <LoginPage />} />
         </Routes>
       </BrowserRouter>
+
+      {/* Fullscreen Prompt */}
+      {showFullscreenPrompt && (
+        <div className="fullscreen-prompt">
+          <div className="fullscreen-prompt-content">
+            <Maximize2 size={20} />
+            <span>App is now in fullscreen mode</span>
+            <button 
+              onClick={() => setShowFullscreenPrompt(false)}
+              className="fullscreen-prompt-close"
+            >
+              ×
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
