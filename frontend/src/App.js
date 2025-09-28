@@ -295,14 +295,11 @@ const ChatInterface = () => {
             </Button>
             <button
               type="button"
-              onClick={() => {
-                alert("Mic button working! Speech recognition will be enabled.");
-                console.log("Button clicked - starting voice recognition");
-                toggleVoiceRecording();
-              }}
+              onClick={toggleVoiceRecording}
               className={`mic-button ${isRecording ? 'recording' : ''}`}
               data-testid="mic-button"
               disabled={isLoading}
+              title={isRecording ? "Click to stop recording" : "Click to start voice input"}
             >
               <Mic size={20} />
             </button>
