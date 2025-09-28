@@ -828,12 +828,15 @@ function App() {
   const [showSplash, setShowSplash] = useState(true);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
+  const checkAuthentication = () => {
+    const user = localStorage.getItem('pv-agent-user');
+    setIsAuthenticated(!!user);
+    return !!user;
+  };
+
   useEffect(() => {
     // Check if user is already logged in
-    const user = localStorage.getItem('pv-agent-user');
-    if (user) {
-      setIsAuthenticated(true);
-    }
+    checkAuthentication();
   }, []);
 
   const handleSplashComplete = () => {
