@@ -838,6 +838,17 @@ function App() {
   useEffect(() => {
     // Check if user is already logged in
     checkAuthentication();
+    
+    // Listen for authentication changes
+    const handleAuthChange = () => {
+      checkAuthentication();
+    };
+    
+    window.addEventListener('auth-changed', handleAuthChange);
+    
+    return () => {
+      window.removeEventListener('auth-changed', handleAuthChange);
+    };
   }, []);
 
   const handleSplashComplete = () => {
