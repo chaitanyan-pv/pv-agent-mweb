@@ -1,4 +1,4 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, HTTPException
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -9,6 +9,8 @@ from pydantic import BaseModel, Field
 from typing import List
 import uuid
 from datetime import datetime
+import httpx
+import asyncio
 
 
 ROOT_DIR = Path(__file__).parent
@@ -35,6 +37,14 @@ class StatusCheck(BaseModel):
 class StatusCheckCreate(BaseModel):
     client_name: str
 
+class ChatMessage(BaseModel):
+    message: str
+
+class ChatResponse(BaseModel):
+    response: str
+    success: bool = True
+    error: str = None
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
@@ -51,6 +61,55 @@ async def create_status_check(input: StatusCheckCreate):
 async def get_status_checks():
     status_checks = await db.status_checks.find().to_list(1000)
     return [StatusCheck(**status_check) for status_check in status_checks]
+
+@api_router.post("/ask", response_model=ChatResponse)
+async def ask_question(message: ChatMessage):
+    """
+    Proxy endpoint that forwards questions to the external API
+    """
+    external_api_url = "https://sinuate-fifthly-tyree.ngrok-free.dev/ask"
+    
+    try:
+        async with httpx.AsyncClient(timeout=300.0) as client_http:  # 5 minute timeout
+            response = await client_http.post(
+                external_api_url,
+                json={"message": message.message},
+                headers={
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                }
+            )
+            
+            if response.status_code == 200:
+                response_data = response.json()
+                # Handle different possible response formats
+                if isinstance(response_data, dict):
+                    bot_response = response_data.get('response', response_data.get('message', str(response_data)))
+                else:
+                    bot_response = str(response_data)
+                
+                return ChatResponse(response=bot_response, success=True)
+            else:
+                error_msg = f"External API returned status {response.status_code}"
+                return ChatResponse(
+                    response="Sorry, I'm having trouble connecting right now. Please try again later.",
+                    success=False,
+                    error=error_msg
+                )
+                
+    except httpx.TimeoutException:
+        return ChatResponse(
+            response="Sorry, the request timed out. Please try again later.",
+            success=False,
+            error="Request timeout"
+        )
+    except Exception as e:
+        logger.error(f"Error calling external API: {str(e)}")
+        return ChatResponse(
+            response="Sorry, something went wrong. Please try again later.",
+            success=False,
+            error=str(e)
+        )
 
 # Include the router in the main app
 app.include_router(api_router)
