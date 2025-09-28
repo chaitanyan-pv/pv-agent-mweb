@@ -407,6 +407,14 @@ const ChatInterface = () => {
           <h1 className="app-title">PV Agent</h1>
           <div className="header-actions">
             <button
+              onClick={toggleFullscreen}
+              className="fullscreen-button"
+              data-testid="fullscreen-button"
+              title={isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
+            >
+              {isFullscreen ? <Minimize2 size={20} /> : <Maximize2 size={20} />}
+            </button>
+            <button
               onClick={() => navigate('/settings')}
               className="settings-button"
               data-testid="settings-button"
