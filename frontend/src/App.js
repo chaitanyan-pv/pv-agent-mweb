@@ -438,6 +438,143 @@ const ChatInterface = () => {
   );
 };
 
+const LoginPage = () => {
+  const navigate = useNavigate();
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleLogin = (e) => {
+    e.preventDefault();
+    setError('');
+    setIsLoading(true);
+
+    // Simulate loading delay
+    setTimeout(() => {
+      if (username === 'chaitanya.n' && password === 'pvagentrocks') {
+        // Store user session in localStorage
+        localStorage.setItem('pv-agent-user', JSON.stringify({
+          username: username,
+          loginTime: new Date().toISOString(),
+          sessionId: Date.now().toString()
+        }));
+        
+        // Navigate to chat interface
+        navigate('/chat');
+      } else {
+        setError('Invalid username or password. Please try again.');
+      }
+      setIsLoading(false);
+    }, 1500);
+  };
+
+  return (
+    <div className="login-container">
+      {/* Background Image */}
+      <div className="login-background">
+        <img 
+          src="https://customer-assets.emergentagent.com/job_chatdelay/artifacts/gr76s1yx_login_bg.f3cf5fde816c9801af54.jpg"
+          alt="Login Background"
+          className="login-bg-image"
+        />
+        <div className="login-overlay"></div>
+      </div>
+
+      {/* Login Content */}
+      <div className="login-content">
+        <div className="login-card">
+          {/* Logo */}
+          <div className="login-logo">
+            <img 
+              src="https://customer-assets.emergentagent.com/job_chatdelay/artifacts/s28est3f_planview-logo-removebg-preview.png"
+              alt="Planview Logo"
+              className="login-logo-image"
+            />
+          </div>
+
+          {/* Welcome Text */}
+          <div className="login-header">
+            <h1 className="login-title">Welcome to PV Agent</h1>
+            <p className="login-subtitle">Sign in to continue to your agentic assistant</p>
+          </div>
+
+          {/* Login Form */}
+          <form onSubmit={handleLogin} className="login-form">
+            {error && (
+              <div className="login-error" data-testid="login-error">
+                {error}
+              </div>
+            )}
+
+            <div className="form-group">
+              <label htmlFor="username" className="form-label">Username</label>
+              <Input
+                id="username"
+                type="text"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                className="login-input"
+                placeholder="Enter your username"
+                required
+                data-testid="username-input"
+              />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="password" className="form-label">Password</label>
+              <div className="password-input-container">
+                <Input
+                  id="password"
+                  type={showPassword ? "text" : "password"}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="login-input password-input"
+                  placeholder="Enter your password"
+                  required
+                  data-testid="password-input"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="password-toggle"
+                  data-testid="password-toggle"
+                >
+                  {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+                </button>
+              </div>
+            </div>
+
+            <Button
+              type="submit"
+              disabled={isLoading || !username || !password}
+              className="login-button"
+              data-testid="login-button"
+            >
+              {isLoading ? (
+                <>
+                  <div className="login-spinner"></div>
+                  Signing in...
+                </>
+              ) : (
+                'Sign In'
+              )}
+            </Button>
+          </form>
+
+          {/* Footer */}
+          <div className="login-footer">
+            <p className="login-help">
+              Need help? Contact your system administrator
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const SettingsPage = () => {
   const navigate = useNavigate();
   const [tokens, setTokens] = useState({
