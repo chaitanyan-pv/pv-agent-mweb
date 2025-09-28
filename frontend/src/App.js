@@ -14,8 +14,8 @@ const SplashScreen = ({ onComplete }) => {
     const timer1 = setTimeout(() => setAnimationStage(1), 500);   // Logo appears
     const timer2 = setTimeout(() => setAnimationStage(2), 1200);  // Title appears
     const timer3 = setTimeout(() => setAnimationStage(3), 1800);  // Punchline appears
-    const timer4 = setTimeout(() => setAnimationStage(4), 3000);  // Fade out
-    const timer5 = setTimeout(() => onComplete(), 3800);          // Complete
+    const timer4 = setTimeout(() => setAnimationStage(4), 4500);  // Fade out (1.5s later)
+    const timer5 = setTimeout(() => onComplete(), 5800);          // Complete (slower fade)
 
     return () => {
       clearTimeout(timer1);
