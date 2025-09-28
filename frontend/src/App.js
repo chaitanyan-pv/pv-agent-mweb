@@ -159,7 +159,7 @@ const ChatInterface = () => {
     
     if (!speechRecognition) {
       console.log("Speech recognition not available");
-      setInputMessage(prev => prev + (prev ? ' ' : '') + '[Voice input not supported in this browser - please use Chrome, Safari, or Edge]');
+      setInputMessage('🎤 Voice input requires Chrome, Safari, or Edge browser');
       return;
     }
 
@@ -169,11 +169,22 @@ const ChatInterface = () => {
         speechRecognition.stop();
       } else {
         console.log("Attempting to start recording");
+        
+        // Clear any previous error messages
+        if (inputMessage.includes('🎤')) {
+          setInputMessage('');
+        }
+        
+        setMicPermissionAsked(true);
         speechRecognition.start();
       }
     } catch (error) {
       console.error("Error with speech recognition:", error);
-      setInputMessage(prev => prev + (prev ? ' ' : '') + `[Voice recognition error: ${error.message}]`);
+      if (error.name === 'InvalidStateError') {
+        setInputMessage('🎤 Voice recording already in progress. Please wait and try again.');
+      } else {
+        setInputMessage(`🎤 Voice input error: ${error.message}`);
+      }
     }
   };
 
