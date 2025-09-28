@@ -407,6 +407,9 @@ const ChatInterface = () => {
             </div>
             <h1 className="app-title">PV Agent</h1>
           </div>
+          <div className="header-center">
+            <span className="welcome-message">Welcome, Maya</span>
+          </div>
           <div className="header-actions">
             <button
               onClick={toggleFullscreen}
@@ -423,19 +426,6 @@ const ChatInterface = () => {
               title="Settings"
             >
               <Settings size={20} />
-            </button>
-            <button
-              onClick={() => {
-                localStorage.removeItem('pv-agent-user');
-                localStorage.removeItem('pv-agent-tokens');
-                navigate('/login');
-                window.location.reload();
-              }}
-              className="logout-button"
-              data-testid="logout-button"
-              title="Logout"
-            >
-              <ArrowLeft size={20} />
             </button>
           </div>
         </div>
