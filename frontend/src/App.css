@@ -44,30 +44,20 @@ body {
   max-width: 100%;
 }
 
-.status-indicator {
+.planview-logo {
   display: flex;
   align-items: center;
-  position: relative;
 }
 
-.time {
-  font-size: 14px;
-  font-weight: 600;
-  color: #fff;
-  position: relative;
+.logo-image {
+  height: 28px;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1); /* Makes the logo white on dark background */
 }
 
-.time::before {
-  content: '';
-  position: absolute;
-  left: -20px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 0;
-  height: 0;
-  border-left: 12px solid #e74c3c;
-  border-top: 8px solid transparent;
-  border-bottom: 8px solid transparent;
+.header-spacer {
+  width: 28px; /* Same width as logo for balance */
 }
 
 .app-title {
