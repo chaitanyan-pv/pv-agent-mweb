@@ -920,8 +920,6 @@ function App() {
     
     return () => {
       window.removeEventListener('auth-changed', handleAuthChange);
-      document.removeEventListener('click', handleFirstInteraction);
-      document.removeEventListener('touchstart', handleFirstInteraction);
     };
   }, []);
 
