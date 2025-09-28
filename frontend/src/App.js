@@ -317,7 +317,7 @@ const ChatInterface = () => {
               className={`mic-button ${isRecording ? 'recording' : ''}`}
               data-testid="mic-button"
               disabled={isLoading}
-              title={isRecording ? "Click to stop recording" : "Click to start voice input"}
+              title={isRecording ? "Click to stop recording" : micPermissionAsked ? "Click to start voice input" : "Click to enable voice input (microphone permission required)"}
             >
               <Mic size={20} />
             </button>
