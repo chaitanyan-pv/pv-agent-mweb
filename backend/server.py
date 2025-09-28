@@ -179,7 +179,7 @@ async def ask_question(message: ChatMessage):
         )
     
     try:
-        async with httpx.AsyncClient(timeout=300.0) as client_http:  # 5 minute timeout
+        async with httpx.AsyncClient(timeout=600.0) as client_http:  # 10 minute timeout
             response = await client_http.post(
                 external_api_url,
                 json={
