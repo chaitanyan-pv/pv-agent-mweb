@@ -155,7 +155,7 @@ const ChatInterface = () => {
     
     if (!speechRecognition) {
       console.log("Speech recognition not available");
-      alert('Speech recognition is not supported in your browser. Please use Chrome, Safari, or Edge.');
+      setInputMessage(prev => prev + (prev ? ' ' : '') + '[Voice input not supported in this browser - please use Chrome, Safari, or Edge]');
       return;
     }
 
@@ -169,7 +169,7 @@ const ChatInterface = () => {
       }
     } catch (error) {
       console.error("Error with speech recognition:", error);
-      alert("Error with voice recognition: " + error.message);
+      setInputMessage(prev => prev + (prev ? ' ' : '') + `[Voice recognition error: ${error.message}]`);
     }
   };
 
