@@ -1,10 +1,10 @@
 import React, { useState, useRef, useEffect } from "react";
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
 import { Button } from "./components/ui/button";
 import { Input } from "./components/ui/input";
 import axios from "axios";
-import { Send, Mic, Settings } from "lucide-react";
+import { Send, Mic, Settings, ArrowLeft, Save } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
