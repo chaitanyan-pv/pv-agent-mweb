@@ -121,7 +121,8 @@ async def initialize_session(request: SessionInitRequest):
                 headers={
                     "Content-Type": "application/json",
                     "Authorization": f"Bearer {request.ptsToken}",
-                    "Accept": "application/json"
+                    "Accept": "application/json",
+                    "copilot-host-application-id": request.product
                 }
             )
             
