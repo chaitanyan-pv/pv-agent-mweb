@@ -293,26 +293,25 @@ const ChatInterface = () => {
             >
               <Send size={20} />
             </Button>
-            <button
-              onMouseDown={() => console.log("Mouse down on mic button")}
-              onMouseUp={() => console.log("Mouse up on mic button")}
+            <div
               onClick={(e) => {
+                console.log("Mic div clicked!");
                 e.preventDefault();
                 e.stopPropagation();
-                console.log("Direct mic button clicked! Event:", e);
-                toggleVoiceRecording();
+                if (!isLoading) {
+                  toggleVoiceRecording();
+                }
               }}
-              className={`mic-button ${isRecording ? 'recording' : ''}`}
+              onMouseDown={() => console.log("Mouse down on mic div")}
+              className={`mic-button ${isRecording ? 'recording' : ''} ${isLoading ? 'disabled' : ''}`}
               data-testid="mic-button"
-              disabled={isLoading}
               style={{ 
-                pointerEvents: 'auto', 
-                zIndex: 10,
-                position: 'relative'
+                cursor: isLoading ? 'not-allowed' : 'pointer',
+                userSelect: 'none'
               }}
             >
               <Mic size={20} />
-            </button>
+            </div>
           </div>
         </div>
       </div>
