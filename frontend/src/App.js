@@ -47,16 +47,21 @@ const ChatInterface = () => {
         product: selectedProduct
       });
 
-      // Parse the response if it's a JSON string
+      // Parse the response - the API returns a string representation of an object
       let botResponseText = response.data.response;
       try {
-        if (typeof botResponseText === 'string' && botResponseText.startsWith('{')) {
-          const parsed = JSON.parse(botResponseText);
-          botResponseText = parsed.content || botResponseText;
+        // The response is a string that looks like "{'content': '...', 'meeting': {...}}"
+        // We need to extract just the content part
+        if (typeof botResponseText === 'string' && botResponseText.includes("'content':")) {
+          // Use regex to extract the content value
+          const contentMatch = botResponseText.match(/'content':\s*"([^"]+)"/);
+          if (contentMatch && contentMatch[1]) {
+            botResponseText = contentMatch[1].replace(/\\n/g, '\n');
+          }
         }
       } catch (e) {
         // If parsing fails, use the original response
-        console.log("Could not parse bot response as JSON:", e);
+        console.log("Could not parse bot response:", e);
       }
 
       const botMessage = {
