@@ -140,10 +140,11 @@ const ChatInterface = () => {
             onChange={(e) => setSelectedProduct(e.target.value)}
             data-testid="product-dropdown"
           >
-            <option value="Product">Product</option>
-            <option value="Software">Software</option>
-            <option value="Hardware">Hardware</option>
-            <option value="Service">Service</option>
+            <option value="AdaptiveWork">AdaptiveWork</option>
+            <option value="ProjectPlace">ProjectPlace</option>
+            <option value="PPM Pro">PPM Pro</option>
+            <option value="AgilePlace">AgilePlace</option>
+            <option value="Portfolios">Portfolios</option>
           </select>
         </div>
       </div>
