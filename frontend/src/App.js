@@ -940,28 +940,39 @@ function App() {
 
   const handleSplashComplete = () => {
     setShowSplash(false);
-    // Request fullscreen mode after splash completes
-    requestFullscreen();
+    // Delay fullscreen request to avoid permission issues
+    setTimeout(() => {
+      requestFullscreen();
+    }, 1000);
   };
 
-  const requestFullscreen = () => {
+  const requestFullscreen = async () => {
     try {
       const element = document.documentElement;
       
+      // Check if fullscreen is supported
+      if (!element.requestFullscreen && 
+          !element.webkitRequestFullscreen && 
+          !element.mozRequestFullScreen && 
+          !element.msRequestFullscreen) {
+        console.log('Fullscreen API not supported');
+        return;
+      }
+
+      // Request fullscreen with user activation check
       if (element.requestFullscreen) {
-        element.requestFullscreen();
+        await element.requestFullscreen().catch(err => {
+          console.log('Fullscreen request denied or failed:', err.message);
+        });
       } else if (element.webkitRequestFullscreen) {
-        // Safari
         element.webkitRequestFullscreen();
       } else if (element.mozRequestFullScreen) {
-        // Firefox
         element.mozRequestFullScreen();
       } else if (element.msRequestFullscreen) {
-        // IE/Edge
         element.msRequestFullscreen();
       }
     } catch (error) {
-      console.warn('Fullscreen request failed:', error);
+      console.log('Fullscreen request failed:', error.message);
     }
   };
 
