@@ -86,6 +86,17 @@ const ChatInterface = () => {
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
 
+  const getPersonaDisplayName = (persona) => {
+    const personaMap = {
+      'PM': 'Project Manager',
+      'EM': 'Engineering Manager', 
+      'ProM': 'Product Manager',
+      'AM': 'Admin Manager',
+      'TM': 'Team Member'
+    };
+    return personaMap[persona] || persona;
+  };
+
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
