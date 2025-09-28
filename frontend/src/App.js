@@ -277,8 +277,10 @@ const ChatInterface = () => {
               <Send size={20} />
             </Button>
             <Button
-              className="mic-button"
+              onClick={toggleVoiceRecording}
+              className={`mic-button ${isRecording ? 'recording' : ''}`}
               data-testid="mic-button"
+              disabled={isLoading}
             >
               <Mic size={20} />
             </Button>
