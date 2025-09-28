@@ -209,10 +209,25 @@ const ChatInterface = () => {
     setIsLoading(true);
 
     try {
+      // Get PTS token for the selected product
+      const savedTokens = localStorage.getItem('pv-agent-tokens');
+      const tokens = savedTokens ? JSON.parse(savedTokens) : {};
+      const ptsToken = tokens[selectedProduct];
+
+      if (!ptsToken) {
+        throw new Error(`No PTS token configured for ${selectedProduct}. Please configure in settings.`);
+      }
+
+      if (!currentSessionId) {
+        throw new Error('No active session. Please wait for session initialization.');
+      }
+
       const response = await axios.post(`${API}/ask`, {
         message: inputMessage,
         persona: selectedPersona,
-        product: selectedProduct
+        product: selectedProduct,
+        sessionId: currentSessionId,
+        ptsToken: ptsToken
       });
 
       // Parse the response - the API returns a string representation of an object
