@@ -313,7 +313,7 @@ const ChatInterface = () => {
                 <div className="typing-dot"></div>
                 <div className="typing-dot"></div>
               </div>
-              <p className="typing-text">PV Agent is typing...</p>
+              <p className="typing-text">PV Agent is working...</p>
             </div>
           </div>
         )}
