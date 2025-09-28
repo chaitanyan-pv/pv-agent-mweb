@@ -7,6 +7,67 @@ import axios from "axios";
 import { Send, Mic, Settings, ArrowLeft, Save } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 
+const SplashScreen = ({ onComplete }) => {
+  const [animationStage, setAnimationStage] = useState(0);
+
+  useEffect(() => {
+    const timer1 = setTimeout(() => setAnimationStage(1), 500);   // Logo appears
+    const timer2 = setTimeout(() => setAnimationStage(2), 1200);  // Title appears
+    const timer3 = setTimeout(() => setAnimationStage(3), 1800);  // Punchline appears
+    const timer4 = setTimeout(() => setAnimationStage(4), 3000);  // Fade out
+    const timer5 = setTimeout(() => onComplete(), 3800);          // Complete
+
+    return () => {
+      clearTimeout(timer1);
+      clearTimeout(timer2);
+      clearTimeout(timer3);
+      clearTimeout(timer4);
+      clearTimeout(timer5);
+    };
+  }, [onComplete]);
+
+  return (
+    <div className={`splash-screen ${animationStage >= 4 ? 'fade-out' : ''}`}>
+      <div className="splash-content">
+        {/* Logo */}
+        <div className={`splash-logo ${animationStage >= 1 ? 'animate-in' : ''}`}>
+          <img 
+            src="https://customer-assets.emergentagent.com/job_chatdelay/artifacts/2a8svs03_planview-logo.jpg" 
+            alt="Planview Logo" 
+            className="splash-logo-image"
+          />
+        </div>
+
+        {/* Title */}
+        <div className={`splash-title ${animationStage >= 2 ? 'animate-in' : ''}`}>
+          <h1>PV Agent</h1>
+        </div>
+
+        {/* Punchline */}
+        <div className={`splash-punchline ${animationStage >= 3 ? 'animate-in' : ''}`}>
+          <p>An Agentic Mobile App for Planview</p>
+        </div>
+
+        {/* Loading Animation */}
+        <div className={`splash-loader ${animationStage >= 1 ? 'animate-in' : ''}`}>
+          <div className="loading-dots">
+            <div className="dot"></div>
+            <div className="dot"></div>
+            <div className="dot"></div>
+          </div>
+        </div>
+      </div>
+
+      {/* Background Animation */}
+      <div className="splash-bg-animation">
+        <div className="floating-circle circle-1"></div>
+        <div className="floating-circle circle-2"></div>
+        <div className="floating-circle circle-3"></div>
+      </div>
+    </div>
+  );
+};
+
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
