@@ -32,6 +32,10 @@
   transform: translateY(30px) scale(0.8);
   transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
   margin-bottom: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
 }
 
 .splash-logo.animate-in {
@@ -40,11 +44,10 @@
 }
 
 .splash-logo-image {
-  width: 120px;
+  width: 140px;
   height: auto;
   object-fit: contain;
-  border-radius: 12px;
-  box-shadow: 0 8px 32px rgba(255, 255, 255, 0.1);
+  filter: drop-shadow(0 8px 32px rgba(255, 255, 255, 0.1));
   animation: logoGlow 2s ease-in-out infinite alternate;
 }
 
