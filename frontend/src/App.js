@@ -141,14 +141,19 @@ const ChatInterface = () => {
   };
 
   const toggleVoiceRecording = () => {
+    console.log("Mic button clicked! Recording:", isRecording);
+    
     if (!speechRecognition) {
+      console.log("Speech recognition not supported");
       alert('Speech recognition is not supported in your browser. Please use Chrome, Safari, or Edge.');
       return;
     }
 
     if (isRecording) {
+      console.log("Stopping recording");
       speechRecognition.stop();
     } else {
+      console.log("Starting recording");
       speechRecognition.start();
     }
   };
