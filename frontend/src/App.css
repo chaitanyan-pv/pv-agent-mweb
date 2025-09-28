@@ -204,6 +204,45 @@ body {
   margin: 0;
 }
 
+.message-text > * {
+  color: inherit;
+}
+
+.message.bot .message-text code {
+  background-color: rgba(0, 0, 0, 0.1);
+  color: #333;
+}
+
+.message.user .message-text code {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.message-text pre {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.message-text ul,
+.message-text ol {
+  margin: 8px 0;
+  padding-left: 16px;
+}
+
+.message-text li {
+  margin: 4px 0;
+}
+
+.message-text blockquote {
+  margin: 8px 0;
+  padding: 8px 0 8px 16px;
+  border-left: 3px solid rgba(0, 0, 0, 0.2);
+}
+
+.message.user .message-text blockquote {
+  border-left-color: rgba(255, 255, 255, 0.3);
+}
+
 .message-time {
   font-size: 11px;
   opacity: 0.7;
