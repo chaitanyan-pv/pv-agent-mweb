@@ -200,11 +200,11 @@ const ChatInterface = () => {
             onChange={(e) => setSelectedPersona(e.target.value)}
             data-testid="persona-dropdown"
           >
-            <option value="pm">Project Manager (PM)</option>
-            <option value="em">Engineering Manager (EM)</option>
-            <option value="prom">Product Manager (ProM)</option>
-            <option value="am">Admin Manager (AM)</option>
-            <option value="tm">Team Member (TM)</option>
+            <option value="PM">Project Manager</option>
+            <option value="EM">Engineering Manager</option>
+            <option value="ProM">Product Manager</option>
+            <option value="AM">Admin Manager</option>
+            <option value="TM">Team Member</option>
           </select>
         </div>
         <div className="dropdown-container">
