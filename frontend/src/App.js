@@ -519,6 +519,7 @@ function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<ChatInterface />} />
+          <Route path="/settings" element={<SettingsPage />} />
         </Routes>
       </BrowserRouter>
     </div>
