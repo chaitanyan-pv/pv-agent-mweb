@@ -864,6 +864,29 @@ function App() {
 
   const handleSplashComplete = () => {
     setShowSplash(false);
+    // Request fullscreen mode after splash completes
+    requestFullscreen();
+  };
+
+  const requestFullscreen = () => {
+    try {
+      const element = document.documentElement;
+      
+      if (element.requestFullscreen) {
+        element.requestFullscreen();
+      } else if (element.webkitRequestFullscreen) {
+        // Safari
+        element.webkitRequestFullscreen();
+      } else if (element.mozRequestFullScreen) {
+        // Firefox
+        element.mozRequestFullScreen();
+      } else if (element.msRequestFullscreen) {
+        // IE/Edge
+        element.msRequestFullscreen();
+      }
+    } catch (error) {
+      console.warn('Fullscreen request failed:', error);
+    }
   };
 
   if (showSplash) {
