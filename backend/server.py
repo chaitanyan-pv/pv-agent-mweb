@@ -39,7 +39,7 @@ class StatusCheckCreate(BaseModel):
 
 class ChatMessage(BaseModel):
     message: str
-    persona: str = "Professional"
+    persona: str = "pm"
     product: str = "General"
 
 class ChatResponse(BaseModel):
