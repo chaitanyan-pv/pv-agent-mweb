@@ -55,11 +55,14 @@ const ChatInterface = () => {
         console.error('Speech recognition error:', event.error);
         setIsRecording(false);
         
-        // Show user-friendly error messages
+        // Handle different error types gracefully
         if (event.error === 'not-allowed') {
-          alert('Microphone access denied. Please allow microphone access to use voice input.');
+          console.log('Microphone access denied. User needs to allow microphone access.');
+          // Set input placeholder to show error
+          setInputMessage(prev => prev + (prev ? ' ' : '') + '[Microphone access needed - please allow microphone permission and try again]');
         } else if (event.error === 'no-speech') {
           console.log('No speech detected');
+          // Don't show error for no speech, just end recording
         } else {
           console.error('Speech recognition error:', event.error);
         }
