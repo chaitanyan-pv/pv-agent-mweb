@@ -42,7 +42,9 @@ const ChatInterface = () => {
 
     try {
       const response = await axios.post(`${API}/ask`, {
-        message: inputMessage
+        message: inputMessage,
+        persona: selectedPersona,
+        product: selectedProduct
       });
 
       const botMessage = {
