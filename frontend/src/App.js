@@ -206,7 +206,16 @@ const ChatInterface = () => {
             />
           </div>
           <h1 className="app-title">PV Agent</h1>
-          <div className="header-spacer"></div>
+          <div className="header-actions">
+            <button
+              onClick={() => navigate('/settings')}
+              className="settings-button"
+              data-testid="settings-button"
+              title="Settings"
+            >
+              <Settings size={20} />
+            </button>
+          </div>
         </div>
       </div>
 
