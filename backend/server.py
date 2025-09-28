@@ -75,6 +75,86 @@ async def get_status_checks():
     status_checks = await db.status_checks.find().to_list(1000)
     return [StatusCheck(**status_check) for status_check in status_checks]
 
+@api_router.post("/initialize-session", response_model=SessionInitResponse)
+async def initialize_session(request: SessionInitRequest):
+    """
+    Initialize a chat session with Planview API to get sessionId
+    """
+    planview_init_url = "https://aicopilot.planview.com/api/chat/initialize"
+    
+    # Prepare the initialization request body
+    init_body = {
+        "roleDescription": "You are Planview Copilot. Your job is to interpret Planview datasets and use them to answer the user's questions. Use the datasets below as context for your answer. Only answer questions related to the datasets below. Explain how any data or referenced trends are related to business outcomes. Provide numeric examples that support your answer. Your answer may refer to the conversation history. If you need more information from the user, ask for it. If you don't know the answer, don't try to make up an answer. Use complete sentences. Limit the use of bullet points. Today's date is 9/26/2025. You are an expert in Project Porfolio Management and PMBOK. Try to link your answers to PMBOK when relevant.",
+        "extensions": [
+            {
+                "id": "Adaptivework CSC Content",
+                "version": "1",
+                "parameters": {
+                    "basePath": "llms-us-west-2.planview-prod.io"
+                },
+                "resetChatHistoryOnParameterChange": []
+            },
+            {
+                "id": "Adaptivework Agent",
+                "version": "2",
+                "parameters": {
+                    "context": {
+                        "ProjectManager": [
+                            "9.811788609.39973633"
+                        ],
+                        "dataUrl": "https://api2.clarizen.com/HybridSolutions/api/v2/data/entityQuery"
+                    }
+                },
+                "resetChatHistoryOnParameterChange": []
+            }
+        ],
+        "copilotConfig": {
+            "performanceStrategy": "TURBO"
+        }
+    }
+    
+    try:
+        async with httpx.AsyncClient(timeout=60.0) as client_http:
+            response = await client_http.post(
+                planview_init_url,
+                json=init_body,
+                headers={
+                    "Content-Type": "application/json",
+                    "Authorization": f"Bearer {request.ptsToken}",
+                    "Accept": "application/json"
+                }
+            )
+            
+            if response.status_code == 200:
+                response_data = response.json()
+                session_id = response_data.get('sessionId')
+                
+                if session_id:
+                    return SessionInitResponse(sessionId=session_id, success=True)
+                else:
+                    return SessionInitResponse(
+                        success=False,
+                        error="No sessionId returned from Planview API"
+                    )
+            else:
+                error_text = response.text if response.text else f"HTTP {response.status_code}"
+                return SessionInitResponse(
+                    success=False,
+                    error=f"Planview API error: {error_text}"
+                )
+                
+    except httpx.TimeoutException:
+        return SessionInitResponse(
+            success=False,
+            error="Request timeout while initializing session"
+        )
+    except Exception as e:
+        logger.error(f"Error initializing session: {str(e)}")
+        return SessionInitResponse(
+            success=False,
+            error=f"Session initialization failed: {str(e)}"
+        )
+
 @api_router.post("/ask", response_model=ChatResponse)
 async def ask_question(message: ChatMessage):
     """
