@@ -282,10 +282,14 @@ const ChatInterface = () => {
               <Send size={20} />
             </Button>
             <button
-              onClick={toggleVoiceRecording}
+              onClick={() => {
+                console.log("Direct mic button clicked!");
+                toggleVoiceRecording();
+              }}
               className={`mic-button ${isRecording ? 'recording' : ''}`}
               data-testid="mic-button"
               disabled={isLoading}
+              style={{ pointerEvents: 'auto', zIndex: 10 }}
             >
               <Mic size={20} />
             </button>
