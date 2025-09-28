@@ -216,19 +216,18 @@ const ChatInterface = () => {
             data-testid="message-input"
           />
           <div className="input-buttons">
-            <Button
+            <button
               onClick={() => {
                 console.log("Send button clicked!");
                 console.log("Input message:", inputMessage);
                 console.log("Is loading:", isLoading);
                 sendMessage();
               }}
-              disabled={false}
               className="send-button"
               data-testid="send-button"
             >
               <Send size={20} />
-            </Button>
+            </button>
             <Button
               className="mic-button"
               data-testid="mic-button"
