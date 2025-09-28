@@ -13,7 +13,7 @@ const ChatInterface = () => {
   const [messages, setMessages] = useState([]);
   const [inputMessage, setInputMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [selectedPersona, setSelectedPersona] = useState("Persona");
+  const [selectedPersona, setSelectedPersona] = useState("pm");
   const [selectedProduct, setSelectedProduct] = useState("Product");
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
