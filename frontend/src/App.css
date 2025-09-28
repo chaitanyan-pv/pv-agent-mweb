@@ -67,29 +67,7 @@ body {
   letter-spacing: 0.5px;
 }
 
-.header-icons {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.signal-bars {
-  display: flex;
-  align-items: flex-end;
-  gap: 2px;
-  height: 16px;
-}
-
-.bar {
-  width: 3px;
-  background-color: #fff;
-  border-radius: 1px;
-}
-
-.bar:nth-child(1) { height: 6px; }
-.bar:nth-child(2) { height: 9px; }
-.bar:nth-child(3) { height: 12px; }
-.bar:nth-child(4) { height: 15px; }
+/* Removed signal bars styling */
 
 /* Dropdown Section */
 .dropdown-section {
