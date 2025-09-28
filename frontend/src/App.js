@@ -751,7 +751,7 @@ const SettingsPage = () => {
         <div className="settings-header-content">
           <div className="header-left">
             <button
-              onClick={() => navigate('/')}
+              onClick={() => navigate('/chat')}
               className="back-button"
               data-testid="back-button"
               title="Back to Chat"
