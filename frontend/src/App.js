@@ -81,6 +81,8 @@ const ChatInterface = () => {
   const [isRecording, setIsRecording] = useState(false);
   const [speechRecognition, setSpeechRecognition] = useState(null);
   const [micPermissionAsked, setMicPermissionAsked] = useState(false);
+  const [currentSessionId, setCurrentSessionId] = useState(null);
+  const [isInitializingSession, setIsInitializingSession] = useState(false);
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
 
