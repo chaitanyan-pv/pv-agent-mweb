@@ -513,10 +513,12 @@ body:fullscreen {
 /* Chat Container */
 .chat-container {
   height: 100vh;
+  height: 100dvh; /* Dynamic viewport height for better mobile support */
   display: flex;
   flex-direction: column;
   background-color: #f5f5f5;
   position: relative;
+  overflow: hidden;
 }
 
 /* Header */
