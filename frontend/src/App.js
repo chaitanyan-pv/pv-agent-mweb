@@ -397,14 +397,16 @@ const ChatInterface = () => {
       {/* Header */}
       <div className="chat-header">
         <div className="header-content">
-          <div className="planview-logo">
-            <img 
-              src="https://customer-assets.emergentagent.com/job_chatdelay/artifacts/70nfv5j3_OIP-removebg-preview.png" 
-              alt="Planview Logo" 
-              className="logo-image"
-            />
+          <div className="header-left">
+            <div className="planview-logo">
+              <img 
+                src="https://customer-assets.emergentagent.com/job_chatdelay/artifacts/70nfv5j3_OIP-removebg-preview.png" 
+                alt="Planview Logo" 
+                className="logo-image"
+              />
+            </div>
+            <h1 className="app-title">PV Agent</h1>
           </div>
-          <h1 className="app-title">PV Agent</h1>
           <div className="header-actions">
             <button
               onClick={toggleFullscreen}
