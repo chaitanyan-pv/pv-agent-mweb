@@ -13,7 +13,7 @@ const ChatInterface = () => {
   const [messages, setMessages] = useState([]);
   const [inputMessage, setInputMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [selectedPersona, setSelectedPersona] = useState("pm");
+  const [selectedPersona, setSelectedPersona] = useState("PM");
   const [selectedProduct, setSelectedProduct] = useState("AdaptiveWork");
   const [isRecording, setIsRecording] = useState(false);
   const [speechRecognition, setSpeechRecognition] = useState(null);
