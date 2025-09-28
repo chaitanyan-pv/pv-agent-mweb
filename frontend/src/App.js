@@ -32,7 +32,7 @@ const SplashScreen = ({ onComplete }) => {
         {/* Logo */}
         <div className={`splash-logo ${animationStage >= 1 ? 'animate-in' : ''}`}>
           <img 
-            src="https://customer-assets.emergentagent.com/job_chatdelay/artifacts/2a8svs03_planview-logo.jpg" 
+            src="https://customer-assets.emergentagent.com/job_chatdelay/artifacts/s28est3f_planview-logo-removebg-preview.png" 
             alt="Planview Logo" 
             className="splash-logo-image"
           />
