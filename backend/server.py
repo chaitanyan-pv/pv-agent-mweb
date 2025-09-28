@@ -158,14 +158,26 @@ async def initialize_session(request: SessionInitRequest):
 @api_router.post("/ask", response_model=ChatResponse)
 async def ask_question(message: ChatMessage):
     """
-    Proxy endpoint that forwards questions to the external API
+    Proxy endpoint that forwards questions to the external API using sessionId and PTS token
     """
     external_api_url = "https://sinuate-fifthly-tyree.ngrok-free.dev/ask"
     
+    # Validate required parameters
+    if not message.sessionId:
+        return ChatResponse(
+            response="Session not initialized. Please refresh the page and try again.",
+            success=False,
+            error="Missing sessionId"
+        )
+    
+    if not message.ptsToken:
+        return ChatResponse(
+            response="PTS token not provided. Please configure tokens in settings.",
+            success=False,
+            error="Missing PTS token"
+        )
+    
     try:
-        # Generate a session ID for this request
-        session_id = str(uuid.uuid4())
-        
         async with httpx.AsyncClient(timeout=300.0) as client_http:  # 5 minute timeout
             response = await client_http.post(
                 external_api_url,
@@ -173,11 +185,12 @@ async def ask_question(message: ChatMessage):
                     "query": message.message,
                     "persona": message.persona,
                     "product": message.product,
-                    "sessionId": session_id
+                    "sessionId": message.sessionId
                 },
                 headers={
                     "Content-Type": "application/json",
-                    "Accept": "application/json"
+                    "Accept": "application/json",
+                    "Authorization": f"Bearer {message.ptsToken}"
                 }
             )
             
