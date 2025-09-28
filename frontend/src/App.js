@@ -28,11 +28,7 @@ const ChatInterface = () => {
   }, [messages]);
 
   const sendMessage = async () => {
-    console.log("sendMessage called with:", inputMessage);
-    if (!inputMessage.trim() || isLoading) {
-      console.log("Message empty or loading, returning");
-      return;
-    }
+    if (!inputMessage.trim() || isLoading) return;
 
     const userMessage = {
       id: Date.now(),
@@ -41,25 +37,16 @@ const ChatInterface = () => {
       timestamp: new Date()
     };
 
-    console.log("Adding user message:", userMessage);
-    setMessages(prev => {
-      console.log("Previous messages:", prev);
-      const newMessages = [...prev, userMessage];
-      console.log("New messages after adding user:", newMessages);
-      return newMessages;
-    });
+    setMessages(prev => [...prev, userMessage]);
     setInputMessage("");
     setIsLoading(true);
 
     try {
-      console.log("Sending API request to:", `${API}/ask`);
       const response = await axios.post(`${API}/ask`, {
         message: inputMessage,
         persona: selectedPersona,
         product: selectedProduct
       });
-
-      console.log("API response:", response.data);
 
       // Parse the response if it's a JSON string
       let botResponseText = response.data.response;
@@ -81,12 +68,7 @@ const ChatInterface = () => {
         success: response.data.success
       };
 
-      console.log("Adding bot message:", botMessage);
-      setMessages(prev => {
-        const newMessages = [...prev, botMessage];
-        console.log("New messages after adding bot:", newMessages);
-        return newMessages;
-      });
+      setMessages(prev => [...prev, botMessage]);
     } catch (error) {
       console.error("Error sending message:", error);
       const errorMessage = {
