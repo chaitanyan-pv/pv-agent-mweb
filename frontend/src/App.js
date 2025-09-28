@@ -431,7 +431,7 @@ const ChatInterface = () => {
             {isInitializingSession ? (
               <p>Initializing session for {selectedProduct}...</p>
             ) : currentSessionId ? (
-              <p>Start a conversation with PV Agent for {selectedProduct}</p>
+              <p>Start a conversation with PV Agent for {selectedProduct} as {selectedPersona}</p>
             ) : (
               <p>Please configure PTS tokens in settings to begin</p>
             )}
