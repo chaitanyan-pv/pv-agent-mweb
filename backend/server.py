@@ -41,6 +41,17 @@ class ChatMessage(BaseModel):
     message: str
     persona: str = "PM"
     product: str = "General"
+    sessionId: str = None
+    ptsToken: str = None
+
+class SessionInitRequest(BaseModel):
+    product: str
+    ptsToken: str
+
+class SessionInitResponse(BaseModel):
+    sessionId: str = None
+    success: bool = True
+    error: str = None
 
 class ChatResponse(BaseModel):
     response: str
