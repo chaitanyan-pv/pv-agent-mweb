@@ -15,6 +15,8 @@ const ChatInterface = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [selectedPersona, setSelectedPersona] = useState("pm");
   const [selectedProduct, setSelectedProduct] = useState("AdaptiveWork");
+  const [isRecording, setIsRecording] = useState(false);
+  const [speechRecognition, setSpeechRecognition] = useState(null);
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
 
