@@ -140,6 +140,19 @@ const ChatInterface = () => {
     }
   };
 
+  const toggleVoiceRecording = () => {
+    if (!speechRecognition) {
+      alert('Speech recognition is not supported in your browser. Please use Chrome, Safari, or Edge.');
+      return;
+    }
+
+    if (isRecording) {
+      speechRecognition.stop();
+    } else {
+      speechRecognition.start();
+    }
+  };
+
   const formatTime = (timestamp) => {
     return timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   };
