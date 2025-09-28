@@ -4,7 +4,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Button } from "./components/ui/button";
 import { Input } from "./components/ui/input";
 import axios from "axios";
-import { Send, Mic } from "lucide-react";
+import { Send, Mic, Settings } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
