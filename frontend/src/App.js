@@ -17,6 +17,7 @@ const ChatInterface = () => {
   const [selectedProduct, setSelectedProduct] = useState("AdaptiveWork");
   const [isRecording, setIsRecording] = useState(false);
   const [speechRecognition, setSpeechRecognition] = useState(null);
+  const [micPermissionAsked, setMicPermissionAsked] = useState(false);
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
 
