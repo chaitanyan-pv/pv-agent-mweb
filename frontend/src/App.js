@@ -378,6 +378,7 @@ const ChatInterface = () => {
             value={selectedProduct} 
             onChange={(e) => setSelectedProduct(e.target.value)}
             data-testid="product-dropdown"
+            disabled={isInitializingSession}
           >
             <option value="AdaptiveWork">AdaptiveWork</option>
             <option value="ProjectPlace">ProjectPlace</option>
@@ -387,6 +388,22 @@ const ChatInterface = () => {
           </select>
         </div>
       </div>
+
+      {/* Session Status */}
+      {(isInitializingSession || !currentSessionId) && (
+        <div className="session-status">
+          {isInitializingSession ? (
+            <div className="session-initializing">
+              <div className="session-spinner"></div>
+              <span>Initializing session for {selectedProduct}...</span>
+            </div>
+          ) : (
+            <div className="session-error">
+              <span>⚠️ Please configure PTS token for {selectedProduct} in settings</span>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Messages Area */}
       <div className="messages-container">
