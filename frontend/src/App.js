@@ -277,6 +277,19 @@ const ChatInterface = () => {
             >
               <Settings size={20} />
             </button>
+            <button
+              onClick={() => {
+                localStorage.removeItem('pv-agent-user');
+                localStorage.removeItem('pv-agent-tokens');
+                navigate('/login');
+                window.location.reload();
+              }}
+              className="logout-button"
+              data-testid="logout-button"
+              title="Logout"
+            >
+              <ArrowLeft size={20} />
+            </button>
           </div>
         </div>
       </div>
