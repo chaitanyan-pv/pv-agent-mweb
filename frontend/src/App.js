@@ -58,13 +58,16 @@ const ChatInterface = () => {
         // Handle different error types gracefully
         if (event.error === 'not-allowed') {
           console.log('Microphone access denied. User needs to allow microphone access.');
-          // Set input placeholder to show error
-          setInputMessage(prev => prev + (prev ? ' ' : '') + '[Microphone access needed - please allow microphone permission and try again]');
+          // Show user-friendly guidance
+          setInputMessage('🎤 To use voice input: Click the 🔒 lock icon in your browser address bar → Allow microphone access → Try again');
         } else if (event.error === 'no-speech') {
           console.log('No speech detected');
           // Don't show error for no speech, just end recording
+        } else if (event.error === 'audio-capture') {
+          setInputMessage('🎤 Microphone not available. Please check if another app is using your microphone.');
         } else {
           console.error('Speech recognition error:', event.error);
+          setInputMessage('🎤 Voice input temporarily unavailable. You can still type your message.');
         }
       };
       
