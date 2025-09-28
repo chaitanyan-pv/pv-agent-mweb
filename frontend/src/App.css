@@ -539,11 +539,20 @@ body:fullscreen {
   justify-content: space-between;
   align-items: center;
   max-width: 100%;
+  width: 100%;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
 }
 
 .planview-logo {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
 }
 
 .logo-image {
@@ -552,9 +561,20 @@ body:fullscreen {
   object-fit: contain;
 }
 
+.app-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 0.5px;
+  margin: 0;
+  white-space: nowrap;
+}
+
 .header-actions {
   display: flex;
   align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .settings-button {
