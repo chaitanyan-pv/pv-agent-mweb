@@ -849,8 +849,8 @@ function App() {
         <Routes>
           <Route path="/" element={!isAuthenticated ? <LoginPage /> : <ChatInterface />} />
           <Route path="/login" element={<LoginPage />} />
-          <Route path="/chat" element={<ChatInterface />} />
-          <Route path="/settings" element={<SettingsPage />} />
+          <Route path="/chat" element={isAuthenticated ? <ChatInterface /> : <LoginPage />} />
+          <Route path="/settings" element={isAuthenticated ? <SettingsPage /> : <LoginPage />} />
         </Routes>
       </BrowserRouter>
     </div>
