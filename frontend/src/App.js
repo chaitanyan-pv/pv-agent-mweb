@@ -897,6 +897,7 @@ const SettingsPage = () => {
 function App() {
   const [showSplash, setShowSplash] = useState(true);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [showFullscreenPrompt, setShowFullscreenPrompt] = useState(false);
 
   const checkAuthentication = () => {
     const user = localStorage.getItem('pv-agent-user');
