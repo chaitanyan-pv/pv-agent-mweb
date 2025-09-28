@@ -75,14 +75,10 @@
 .splash-title h1 {
   font-size: 2.5rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #2c2c2c;
   margin: 0;
   letter-spacing: 2px;
-  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-  background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .splash-punchline {
