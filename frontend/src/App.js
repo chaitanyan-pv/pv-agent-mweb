@@ -259,11 +259,11 @@ const ChatInterface = () => {
           <Input
             ref={inputRef}
             type="text"
-            placeholder="Type your question..."
+            placeholder={isRecording ? "🎤 Listening... Speak now" : "Type your question..."}
             value={inputMessage}
             onChange={(e) => setInputMessage(e.target.value)}
             onKeyPress={handleKeyPress}
-            className="message-input"
+            className={`message-input ${isRecording ? 'recording' : ''}`}
             disabled={isLoading}
             data-testid="message-input"
           />
