@@ -30,7 +30,8 @@ const ChatInterface = () => {
 
   // Initialize speech recognition
   useEffect(() => {
-    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+    console.log("Initializing speech recognition...");
+    if (typeof window !== 'undefined' && ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       const recognition = new SpeechRecognition();
       
@@ -39,10 +40,12 @@ const ChatInterface = () => {
       recognition.lang = 'en-US';
       
       recognition.onstart = () => {
+        console.log("Recording started");
         setIsRecording(true);
       };
       
       recognition.onresult = (event) => {
+        console.log("Speech recognized:", event.results[0][0].transcript);
         const transcript = event.results[0][0].transcript;
         setInputMessage(prev => prev + (prev ? ' ' : '') + transcript);
         setIsRecording(false);
@@ -56,17 +59,21 @@ const ChatInterface = () => {
         if (event.error === 'not-allowed') {
           alert('Microphone access denied. Please allow microphone access to use voice input.');
         } else if (event.error === 'no-speech') {
-          // Silent error - user didn't speak
+          console.log('No speech detected');
         } else {
           console.error('Speech recognition error:', event.error);
         }
       };
       
       recognition.onend = () => {
+        console.log("Recording ended");
         setIsRecording(false);
       };
       
+      console.log("Speech recognition initialized successfully");
       setSpeechRecognition(recognition);
+    } else {
+      console.log("Speech recognition not supported");
     }
   }, []);
 
